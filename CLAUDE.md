@@ -36,7 +36,13 @@ tools/build.sh                              # Docker Desktop must be running; wr
 - `QMK_SETTINGS = no`: tapping behaviour is in `config.h` and `keymap.c`. Combos and the Shift+Esc override are Vial entries seeded on first boot
 - Keymap-only changes need just the USB-connected (left) half flashed; split/matrix changes need both
 
+## Keycaps (`keycaps/`, details in its README)
+- Generated 14 mm leaned caps; `keycaps/.venv/Scripts/python make.py` run from `keycaps/` rebuilds `print/` and `viewer.html`
+- Engraved legends follow the base layer in `keymap.c`, but are typed into `make.py` (`LEFT`, `RIGHT`), so a keymap change does not update them
+- Function over looks: do not trade clearance, reach or feel for appearance
+
 ## Open items
+- Keycaps are not printed yet. Print `keycaps/print/plate-test.stl` and get feedback before the full plate
 - Offered, not yet approved: a script to pull Vial changes off the keyboard into git and restore them after a flash. Until then a flash wipes Vial edits: snapshot and compare first
 - Thumb keys 4 and 5 are unassigned
 

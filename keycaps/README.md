@@ -19,6 +19,25 @@ Pictures are renders; yellow marks the keys with a bump.
 - Thumb tops fill toward each other
 - Reach from D: E 18.6 → 15.0 mm, 3 36.8 → 30.3 mm, 5 54.3 → 45.5 mm (calculated)
 
+## Decisions so far
+- The problem is reach, not looks: function comes first, and clearances are checked in code rather than by eye
+- The case stays; only the caps change. No printer at home, so someone else prints
+- 14 mm: picked between 13 and 15. 19 mm was too tall and collided at a 12% lean
+- Outer column leans less so nothing collides; thumbs do not lean
+- Sides stay closed: holes would save little weight and weaken the cap
+- Not modelled: tilting the top surface toward the finger, true Dygma Defy thumb sculpting
+
+## After the test print
+| Finding | Change in `make.py` |
+|---|---|
+| 1-dot or 3-dot stem fits best | `INNER_SLOP` to 0.1 or 0.3 (now 0.2) |
+| Far keys (3, 5) stick | lower `PULL` (now 0.12) |
+| Wobble, or hands too high | lower `HEIGHT` (now 14) |
+| Thumbs catch two keys or stick | raise `CLEAR` or lower `THUMB_MAX` |
+| Caps sit higher or lower than expected | `SEAT` (assumed 6.6) |
+
+Then rerun `make.py` and check that it reports no problems.
+
 ## Printing
 1. `print/plate-test.stl` first: stem fit test (1, 2, 3 dots = tight, normal, loose; the caps use 2),
    the 3, 5, D, F caps and the left thumbs.
