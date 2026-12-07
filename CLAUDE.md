@@ -57,6 +57,7 @@ pog_firmware/
   DACTL/                         # Old KMK left half firmware
   DACTR/                         # Old KMK right half firmware
 stls/                            # 3D print files
+keycaps/                         # Custom keycap generator + print files (see keycaps/README.md)
 pictures/                        # Build photos
 videos/                          # Build videos
 ```

@@ -97,6 +97,17 @@ Started with KMK (Python-based, via Pog), eventually moved to Vial QMK for bette
 
 ---
 
+## Custom Keycaps
+
+Taller caps that lean toward the middle to shorten the reach. Designed, not printed yet. Details and print files: [keycaps/](keycaps/).
+
+<p>
+<a href="keycaps/images/front-view.png"><img src="keycaps/images/front-view.png" width="400" alt="keycap render from the typing position"></a>
+<a href="keycaps/images/top.png"><img src="keycaps/images/top.png" width="400" alt="keycap render from above"></a>
+</p>
+
+---
+
 ## Parts
 
 Ordered from AliExpress:
