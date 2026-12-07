@@ -2,7 +2,7 @@
 
 ## Hardware
 - **Controller**: Raspberry Pi Pico (RP2040) — VCC-GND YD RP2040 variant, one per half
-- **Split**: Serial UART, TX=GP17, RX=GP16 (both halves use same pins)
+- **Split**: half-duplex serial on **GP16** (confirmed working; GP17 does not link the halves)
 - **Matrix**: 6 rows × 6 cols per half = 36 positions, 31 physical keys per side (62 total)
 - **Diode direction**: ROW2COL
 - **Left half (DACTL)** row pins: GP2–GP7, col pins: GP8, GP9, GP10, GP12, GP13, GP14
@@ -19,34 +19,26 @@
 ## Vial QMK build notes
 - Serial driver must be set to `vendor` (RP2040 PIO) in `keyboard.json` — bitbang does not work
 - `EE_HANDS` is defined in `keymaps/vial/config.h` — do NOT use `split.handedness.method` in `keyboard.json` (not valid in this QMK schema)
-- Build machine requires `libnewlib-arm-none-eabi` for ARM C stdlib headers
-- vial-qmk repo cloned to `/home/mediafront/git/vial-qmk`
+- `VIAL_INSECURE = yes` (always unlocked, user's choice) compiles out VIA's bootloader jump, so `keymap.c` handles it in `raw_hid_receive_kb`
 
-## Rebuilding firmware
+## Build and flash (on the Windows laptop)
 ```bash
-export PATH="$PATH:/root/.local/bin"
-cd /home/mediafront/git/vial-qmk
-
-# Build left (save before building right — both overwrite same .build output file)
-make dactyl_manuform_custom:vial:uf2-split-left
-cp .build/dactyl_manuform_custom_vial.uf2 ~/git/dactyl_manuform/dactyl_manuform_custom_vial_left.uf2
-
-# Build right
-make dactyl_manuform_custom:vial:uf2-split-right
-cp .build/dactyl_manuform_custom_vial.uf2 ~/git/dactyl_manuform/dactyl_manuform_custom_vial_right.uf2
+tools/build.sh                              # Docker Desktop must be running; writes both UF2s
+.venv/Scripts/python tools/flash.py left    # or right: whichever half has USB
 ```
+- `flash.py` switches the half to the bootloader over USB, copies the UF2 and checks which side came back
+- No-software fallbacks: hold the top outer key while plugging in (resets Vial settings), or BOOTSEL
+- A new build resets the keymap saved by Vial — export it from Vial first
 
-## Flashing
-1. Hold BOOTSEL, plug in USB, release — `RPI-RP2` drive appears
-2. Copy the correct UF2 for each half:
-   ```bash
-   # Left half
-   cp ~/git/dactyl_manuform/dactyl_manuform_custom_vial_left.uf2 /media/$USER/RPI-RP2/
-   # Right half
-   cp ~/git/dactyl_manuform/dactyl_manuform_custom_vial_right.uf2 /media/$USER/RPI-RP2/
-   ```
-3. No EEPROM step needed — handedness is baked into each UF2
-4. Either half can be plugged into USB
+## Keymap
+- Mirrors the Corne: `corne-j-keyboard-zmk/config/eyelash_corne.keymap` (home row mods, combos, layers Sym/Mouse/Nav/Num)
+- Thumb numbering (user's): top row 1-3 and bottom 4-5, counted from the OUTER edge on both halves. Thumbs rest on 2, the middle (Enter left, Space right); Corne thumbs 1,2,3 (inner to outer) map to 2,1,3, so Backspace and arrows sit on key 1
+- `QMK_SETTINGS = no`: tapping behaviour is in `config.h` and `keymap.c`. Combos and the Shift+Esc override are Vial entries seeded on first boot
+- Keymap-only changes need just the USB-connected (left) half flashed; split/matrix changes need both
+
+## Open items
+- Offered, not yet approved: a script to pull Vial changes off the keyboard into git and restore them after a flash. Until then a flash wipes Vial edits: snapshot and compare first
+- Thumb keys 4 and 5 are unassigned
 
 ## Repo layout
 ```

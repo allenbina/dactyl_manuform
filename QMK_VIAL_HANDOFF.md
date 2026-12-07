@@ -1,3 +1,5 @@
+> **Outdated:** current build, flash and wiring notes are in `CLAUDE.md`.
+
 # QMK / Vial migration — handoff notes
 
 Use this on your **Linux server** (toolchain + `vial-qmk` already set up). It summarizes what we figured out in-repo and what still needs doing.

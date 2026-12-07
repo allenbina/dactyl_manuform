@@ -13,7 +13,22 @@
 #define VIAL_UNLOCK_COMBO_COLS {0, 1}
 
 // Number of layers exposed to Vial
-#define DYNAMIC_KEYMAP_LAYER_COUNT 2
+#define DYNAMIC_KEYMAP_LAYER_COUNT 5
 
 // Handedness stored in EEPROM — set once per half with qmk flash -bl uf2-split-left/right
 #define EE_HANDS
+
+// Bootmagic: hold the top outer key while plugging in to reach the bootloader.
+// Left uses the default matrix [0,0]; the right half needs its own position.
+#define BOOTMAGIC_ROW_RIGHT 6
+#define BOOTMAGIC_COLUMN_RIGHT 4
+
+// ── Home row mods and combos (values from the Corne's ZMK config) ───────────
+#define TAPPING_TERM 280
+#define QUICK_TAP_TERM_PER_KEY
+#define PERMISSIVE_HOLD_PER_KEY
+#define CHORDAL_HOLD        // hold only with the other hand or a thumb
+#define FLOW_TAP_TERM 150   // ZMK require-prior-idle
+#define COMBO_TERM 50
+#define COMBO_SHOULD_TRIGGER
+#define VIAL_COMBO_ENTRIES 32

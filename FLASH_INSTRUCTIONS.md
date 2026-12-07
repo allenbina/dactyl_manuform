@@ -1,3 +1,5 @@
+> **Outdated:** current build, flash and wiring notes are in `CLAUDE.md`.
+
 # Dactyl Manuform Custom — Vial QMK Flash Instructions
 
 ## Overview
