@@ -43,8 +43,22 @@ Then rerun `make.py` and check that it reports no problems.
    the 3, 5, D, F caps and the left thumbs.
 2. `print/plate-all.stl`: all 62 caps. Both plates fit an Ender 3 or a Bambu A1.
 
-0.4 mm nozzle, 0.12 mm layers, PLA or PETG, as laid out (do not rescale or auto-orient),
-elephant-foot compensation on, no supports expected. Single caps are in `print/left` and `print/right`.
+Single caps are in `print/left` and `print/right`.
+
+| Setting | Value |
+|---|---|
+| Nozzle | 0.4 mm |
+| Layer height | 0.12 mm |
+| Material | PLA or PETG |
+| Walls / infill | 4 walls, 100% infill |
+| Supports | Off |
+| Orientation and scale | As laid out: no auto-orient, no rescaling |
+| Elephant-foot compensation | On (stem slots start on the bed) |
+| Vase / spiral mode | Off (it would drop the stems and inner walls) |
+| Ironing | Off (tops are dished) |
+
+The slicer may flag overhangs on the stem fit pieces; leave supports off. Add a small brim if they do
+not stick to the bed.
 
 ## Regenerating
 ```bash
