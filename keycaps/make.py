@@ -3,7 +3,7 @@
   python make.py              build STLs and print plates, check clearances, write viewer.html
   python make.py --check 14   only report what a 14 mm finger height would do
 
-Switch positions are read from case/cosmotyl-caseleft.stl. The right half is a
+Switch positions are read from prints/case/cosmotyl-caseleft.stl. The right half is a
 mirror of the left (verified), with its own lettering.
 """
 import sys, shutil
@@ -15,7 +15,8 @@ from matplotlib.textpath import TextPath
 from matplotlib.font_manager import FontProperties
 
 HERE = Path(__file__).parent
-OUT = HERE / "print"
+PRINTS = HERE.parent / "prints"
+OUT, TESTS = PRINTS / "keycaps", PRINTS / "tests"
 
 # ---- settings ---------------------------------------------------------------
 HEIGHT = 14.0           # skirt to top rim, mm
@@ -38,7 +39,7 @@ m3.set_circular_segments(96)
 
 # ---- switch positions -------------------------------------------------------
 def switches():
-    m = trimesh.load(HERE / "case" / "cosmotyl-caseleft.stl")
+    m = trimesh.load(PRINTS / "case" / "cosmotyl-caseleft.stl")
     F = []
     for faces, n in zip(m.facets, m.facets_normal):
         A = m.area_faces[faces].sum()
@@ -141,9 +142,9 @@ def stem(H, shell, slop):
     post = hull(loop(-w / 2, w / 2, -d / 2, d / 2, 1.0, 0) + loop(-w / 2, w / 2, -d / 2, d / 2, 1.0, top))
     return post ^ shell
 
-def cross_cut():
-    h = m3.Manifold.cube((4.03 + INNER_SLOP, 1.25 + INNER_SLOP / 3, THROW + 0.1), True)
-    v = m3.Manifold.cube((1.15 + INNER_SLOP / 3, 8.0, THROW + 0.1), True)
+def cross_cut(slop=INNER_SLOP):
+    h = m3.Manifold.cube((4.03 + slop, 1.25 + slop / 3, THROW + 0.1), True)
+    v = m3.Manifold.cube((1.15 + slop / 3, 8.0, THROW + 0.1), True)
     return (h + v).translate((0, 0, THROW / 2 - 0.05))
 
 # which keys keep lettering: everything but the outer column, the lower pair and thumbs
@@ -340,7 +341,7 @@ if __name__ == "__main__":
     if "--height" in sys.argv:   # a second set, kept apart from the default one
         H = HEIGHT = float(sys.argv[sys.argv.index("--height") + 1])
         tag = f"-{H:g}mm"
-        OUT = HERE / f"print{tag}"
+        OUT, TESTS = PRINTS / f"keycaps{tag}", PRINTS / f"tests{tag}"
     leans, scale, exts, shell, left_bad, polys = lay_out(H)
     report(H, leans, scale, left_bad)
     print("thumb top extents (w x d):", [f"{e[0] + e[1]:.1f}x{e[2] + e[3]:.1f}" for e in exts.values()])
@@ -386,28 +387,16 @@ if __name__ == "__main__":
             if (v := (place(solids["left", i], i, press=TRAVEL) ^ case_solid()).volume()) > 0.5}
     print("left caps still touching the case when pressed:", hits or "none")
 
-    # stem fit test: three short stems, 1, 2 and 3 dots = tight, normal, loose
-    (OUT / "test").mkdir()
-    parts = []
-    for n, slop_in in enumerate((0.1, 0.2, 0.3)):
-        w, d = 7.2 - 2 * SLOP, 5.5 - 2 * SLOP
-        plate = m3.Manifold.cube((14, 14, 1.4), True).translate((0, 0, 5.7))
-        post = hull(loop(-w / 2, w / 2, -d / 2, d / 2, 1.0, 0) + loop(-w / 2, w / 2, -d / 2, d / 2, 1.0, 5.2))
-        cut = (m3.Manifold.cube((4.03 + slop_in, 1.25 + slop_in / 3, THROW + 0.1), True)
-               + m3.Manifold.cube((1.15 + slop_in / 3, 8, THROW + 0.1), True)).translate((0, 0, THROW / 2 - 0.05))
-        t = plate + post - cut
-        for q in range(n + 1):
-            t -= m3.Manifold.sphere(0.9, 32).translate((-4 + q * 2.6, 4.5, 6.4))
-        parts.append(t.translate((n * 17, 0, 0)))
-    to_mesh(m3.Manifold.compose(parts)).export(OUT / "test" / "stem_fit_1tight_2normal_3loose.stl")
-    for f in ("_3.stl", "_5.stl", "_d.stl", "_f.stl", "_thumb?.stl"):
-        for p in (OUT / "left").glob("*" + f):
-            shutil.copy(p, OUT / "test" / p.name)
-
-    import plates
+    # test prints; only these files are replaced, anything else in the folder is kept
+    import plates, stem_fit
+    TESTS.mkdir(parents=True, exist_ok=True)
+    fit = TESTS / "stem_fit_1_2_3.stl"
+    stem_fit.write(sys.modules[__name__], fit)
+    trial = [p for f in ("_3.stl", "_5.stl", "_d.stl", "_f.stl", "_thumb?.stl")
+             for p in sorted((OUT / "left").glob("*" + f))]
+    plates.plate([fit] + trial, TESTS / "plate-test.stl", bed=100.0)
     plates.plate(sorted((OUT / "left").glob("*.stl")) + sorted((OUT / "right").glob("*.stl")),
                  OUT / "plate-all.stl")
-    plates.plate(sorted((OUT / "test").glob("*.stl")), OUT / "plate-test.stl")
 
     import viewer
     viewer.write(sys.modules[__name__], solids, HERE / f"viewer{tag}.html")

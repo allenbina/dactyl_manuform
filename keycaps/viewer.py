@@ -19,7 +19,7 @@ def compare(mk, folders, path):
     _page(mk, variants, path)
 
 def _page(mk, variants, path):
-    right_case = trimesh.load(mk.HERE / "case" / "cosmotyl-caseright.stl")
+    right_case = trimesh.load(mk.PRINTS / "case" / "cosmotyl-caseright.stl")
     mx = right_case.bounds[0][0] + mk.CASE.bounds[1][0]
     shift = mk.CASE.bounds[1][0] - right_case.bounds[0][0] + 40
 
