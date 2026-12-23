@@ -1,7 +1,7 @@
 r"""Flash the half that has USB, without touching the keyboard.
 
 Usage: .venv\Scripts\python tools\flash.py left|right
-Setup: python -m venv .venv && .venv\Scripts\pip install hidapi
+Setup: see BUILD.md
 """
 import os
 import shutil

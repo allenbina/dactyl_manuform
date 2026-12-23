@@ -1,7 +1,9 @@
 """Generate leaned, dished MX keycaps fitted to the Cosmos case.
 
-  python make.py              build STLs and print plates, check clearances, write viewer.html
-  python make.py --check 14   only report what a 14 mm finger height would do
+Setup: see BUILD.md. From the repo root, with the repo's .venv:
+
+  .venv/Scripts/python keycaps/make.py              build STLs and print plates, check clearances, write viewer.html
+  .venv/Scripts/python keycaps/make.py --check 14   only report what a 14 mm finger height would do
 
 Switch positions are read from prints/case/cosmotyl-caseleft.stl. The right half is a
 mirror of the left (verified), with its own lettering.
@@ -33,7 +35,8 @@ SEAT = 6.6              # assumed: MX cap stem bottom above the plate surface
 BASE = PLATE_TOP + SEAT
 LEGEND_DEPTH = 0.6
 # Cherry stem numbers from KeyV2 (rsheldiii/KeyV2, GPL-3.0)
-SLOP, INNER_SLOP, THROW = 0.35, 0.2, 4.0
+SLOP, INNER_SLOP, THROW = 0.35, 0.1, 4.0
+HOLE = f"hole{INNER_SLOP * 10:g}"    # in the file names: hole1 tight, hole2 normal, hole3 loose
 
 m3.set_circular_segments(96)
 
@@ -373,8 +376,9 @@ if __name__ == "__main__":
                     problems.append((side, label, "loose pieces", [round(q.volume(), 2) for q in pieces[1:]]))
                 s = pieces[0]
             mesh = to_mesh(s)
-            mesh.export(OUT / side / f"{n + 1:02d}_{label}.stl")
-            mesh = trimesh.load(OUT / side / f"{n + 1:02d}_{label}.stl")   # as a slicer will read it
+            file = OUT / side / f"{n + 1:02d}_{label}_{HOLE}.stl"
+            mesh.export(file)
+            mesh = trimesh.load(file)   # as a slicer will read it
             if not mesh.is_watertight:
                 problems.append((side, label, "not watertight"))
             volume += s.volume()
@@ -390,13 +394,13 @@ if __name__ == "__main__":
     # test prints; only these files are replaced, anything else in the folder is kept
     import plates, stem_fit
     TESTS.mkdir(parents=True, exist_ok=True)
-    fit = TESTS / "stem_fit_1_2_3.stl"
+    fit = TESTS / "stem_fit_hole1_hole2_hole3.stl"
     stem_fit.write(sys.modules[__name__], fit)
-    trial = [p for f in ("_3.stl", "_5.stl", "_d.stl", "_f.stl", "_thumb?.stl")
-             for p in sorted((OUT / "left").glob("*" + f))]
-    plates.plate([fit] + trial, TESTS / "plate-test.stl", bed=100.0)
+    trial = [p for f in ("3", "5", "d", "f", "thumb?")
+             for p in sorted((OUT / "left").glob(f"??_{f}_{HOLE}.stl"))]
+    plates.plate(trial, TESTS / f"plate-test_{HOLE}.stl", bed=100.0)
     plates.plate(sorted((OUT / "left").glob("*.stl")) + sorted((OUT / "right").glob("*.stl")),
-                 OUT / "plate-all.stl")
+                 OUT / f"plate-all_{HOLE}.stl")
 
     import viewer
     viewer.write(sys.modules[__name__], solids, HERE / f"viewer{tag}.html")

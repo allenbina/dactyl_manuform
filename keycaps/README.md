@@ -3,8 +3,8 @@
 Custom MX keycaps for this keyboard, made to shorten the reach between keys. The switches are about
 22.4 mm apart, so each cap is 14 mm tall and its top leans toward the middle of its half.
 
-**One D cap printed so far** (PLA, A1 mini, no errors). Stem fit, seat height, wobble and the large
-thumb tops are still untested.
+**Printed so far** (PLA, A1 mini): one D cap with hole2, and the three stem testers. Seat height, wobble
+and the large thumb tops are still untested.
 
 ![From the typing position](images/front-view.png)
 ![From above](images/top.png)
@@ -26,12 +26,14 @@ Pictures are renders; yellow marks the keys with a bump.
 - 14 mm: picked between 13 and 15. 19 mm was too tall and collided at a 12% lean
 - Outer column leans less so nothing collides; thumbs do not lean
 - Sides stay closed: holes would save little weight and weaken the cap
+- Stem hole: hole1. It comes off like a normal key; hole2 came off fairly easily, hole3 too easily. It may
+  stretch a little, so check the test plate for loosening or cracks
 - Not modelled: tilting the top surface toward the finger, true Dygma Defy thumb sculpting
 
 ## After the test print
 | Finding | Change in `make.py` |
 |---|---|
-| 1-dot or 3-dot stem fits best | `INNER_SLOP` to 0.1 or 0.3 (now 0.2) |
+| Caps too tight, or stems crack | raise `INNER_SLOP` (now 0.1 = hole1; 0.15 = hole1.5, 0.2 = hole2) |
 | Far keys (3, 5) stick | lower `PULL` (now 0.12) |
 | Wobble, or hands too high | lower `HEIGHT` (now 14) |
 | Thumbs catch two keys or stick | raise `CLEAR` or lower `THUMB_MAX` |
@@ -40,15 +42,16 @@ Pictures are renders; yellow marks the keys with a bump.
 Then rerun `make.py` and check that it reports no problems.
 
 ## Printing
-Everything printable is in [`prints/`](../prints/). Print in this order:
+Everything printable is in [`prints/`](../prints/). The file names
+give the stem hole size: hole1 tight, hole2 normal, hole3 loose. Print in this order:
 
-1. `tests/stem_fit_1_2_3.stl`: stem fit test (1, 2, 3 dots = tight, normal, loose; the caps use 2).
+1. `tests/stem_fit_hole1_hole2_hole3.stl`: stem fit test (1, 2, 3 dots = hole1, hole2, hole3). Done.
    Use a brim, the stems are small on the bed.
-2. `tests/plate-test.stl`: the same testers plus the 3, 5, D, F caps and the left thumbs, 97 x 70 mm.
-3. `keycaps/plate-all.stl`: all 62 caps, 215 x 155 mm. Fits an Ender 3 or a Bambu A1, **not an A1 mini**
+2. `tests/plate-test_hole1.stl`: the 3, 5, D, F caps and the left thumbs, 97 x 70 mm.
+3. `keycaps/plate-all_hole1.stl`: all 62 caps, 215 x 155 mm. Fits an Ender 3 or a Bambu A1, **not an A1 mini**
    (180 mm bed); there, print the single caps from `keycaps/left` and `keycaps/right` in batches.
 
-`tests/keycap_D.3mf` is one D cap set up in Bambu Studio for an A1 mini and PLA.
+`tests/keycap_D_hole2.3mf` is one D cap set up in Bambu Studio for an A1 mini and PLA.
 
 | Setting | Value |
 |---|---|
@@ -65,11 +68,6 @@ Everything printable is in [`prints/`](../prints/). Print in this order:
 Add a small brim if parts do not stick to the bed.
 
 ## Regenerating
-```bash
-python -m venv .venv
-.venv/Scripts/pip install manifold3d trimesh numpy scipy matplotlib plotly networkx
-.venv/Scripts/python make.py                # rebuild the STLs in ../prints and viewer.html (rotatable 3D view)
-.venv/Scripts/python make.py --height 15    # a second set in ../prints/keycaps-15mm and tests-15mm
-```
+Setup and commands are in [BUILD.md](../BUILD.md).
 Settings are at the top of `make.py`. Switch positions are read from `../prints/case/` (Cosmos export).
 Cherry stem dimensions come from [KeyV2](https://github.com/rsheldiii/KeyV2) (GPL-3.0).
