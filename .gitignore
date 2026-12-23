@@ -1,2 +1,4 @@
 .venv/
 .baseline/
+prints/keycaps-*/
+prints/tests-*/
