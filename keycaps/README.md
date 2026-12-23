@@ -45,6 +45,11 @@ Then rerun `make.py` and check that it reports no problems.
 
 Single caps are in `print/left` and `print/right`.
 
+Small first prints are in `test-prints/` (kept when `make.py` runs):
+- `stem_fit_1_2_3.stl`: only the three stem testers, reshaped to print without overhangs; use a brim.
+  Rebuild with `.venv/Scripts/python test-prints/stem_fit.py`.
+- `keycap_D_test.3mf`: one D cap, set up in Bambu Studio for an A1 mini and PLA. Printed without errors.
+
 | Setting | Value |
 |---|---|
 | Nozzle | 0.4 mm |
