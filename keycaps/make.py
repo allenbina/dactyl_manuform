@@ -399,6 +399,10 @@ if __name__ == "__main__":
     trial = [p for f in ("3", "5", "d", "f", "thumb?")
              for p in sorted((OUT / "left").glob(f"??_{f}_{HOLE}.stl"))]
     plates.plate(trial, TESTS / f"plate-test_{HOLE}.stl", bed=100.0)
+    # top thumb row, outer to inner: thumb5, thumb1 (home), thumb3
+    top_row = sorted(THUMBS, key=lambda i: -KEYS[i]["p"][1])[:3]
+    plates.plate([next((OUT / "left").glob(f"??_thumb{THUMBS.index(i) + 1}_{HOLE}.stl")) for i in top_row],
+                 TESTS / f"thumbs-top-left_{HOLE}.stl", bed=100.0)
     plates.plate(sorted((OUT / "left").glob("*.stl")) + sorted((OUT / "right").glob("*.stl")),
                  OUT / f"plate-all_{HOLE}.stl")
 

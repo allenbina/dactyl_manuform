@@ -22,11 +22,20 @@ python -m venv .venv
   only used for the 3D view. Both are exports from [Cosmos](https://ryanis.cool/cosmos/).
 - **Settings:** at the top of `keycaps/make.py` (height, lean, clearance, stem hole).
 - **Output:** `prints/keycaps/` (deleted and rebuilt each run, so keep nothing of your own there), the generated
-  STLs in `prints/tests/`, and `keycaps/viewer.html` (3D view, git-ignored).
+  STLs in `prints/tests/`, and `keycaps/viewer.html` (3D view, committed; `--height` views are git-ignored).
 - **Good run:** it says `STLs written: 62; problems: none` and `none` for finger pairs and for caps touching the case.
   With the same settings and package versions, `git status` shows no changed STLs.
 
 The generator only fits this case. For another keyboard, the case STL, key layout and lettering in `make.py` all need changing.
+
+### 3D viewer
+`keycaps/viewer.html` shows all 62 caps on the case. Download it and open it in a browser: drag to rotate, scroll
+to zoom. It is one file (about 10 MB) and works offline. GitHub only shows its code.
+
+- **Build it:** `make.py` writes it at the end of every normal run; there is no separate command.
+- **Other heights:** `--height 15` writes `keycaps/viewer-15mm.html`, which is git-ignored.
+- **Change it:** colors, camera views and buttons are in `keycaps/viewer.py` (made with Plotly). Edit, then rerun `make.py`.
+- Commit the new `viewer.html` together with the STLs, so it always shows the current design.
 
 ### Stem hole size
 File names end in the hole size, set by `INNER_SLOP` in `make.py`:
