@@ -11,7 +11,8 @@ and the large thumb tops are still untested.
 ![From the front edge](images/side.png)
 ![Thumb cluster](images/thumbs.png)
 
-Pictures are renders; yellow marks the keys with a bump.
+Pictures are renders; yellow marks the keys with a bump. For a 3D view you can rotate, download
+[viewer.html](viewer.html) and open it in a browser (GitHub only shows its code).
 
 ## What they are
 - Dished top with rounded edges; hollow, walls about 1.4 mm
@@ -48,6 +49,7 @@ give the stem hole size: hole1 tight, hole2 normal, hole3 loose. Print in this o
 1. `tests/stem_fit_hole1_hole2_hole3.stl`: stem fit test (1, 2, 3 dots = hole1, hole2, hole3). Done.
    Use a brim, the stems are small on the bed.
 2. `tests/plate-test_hole1.stl`: the 3, 5, D, F caps and the left thumbs, 97 x 70 mm.
+   `tests/thumbs-top-left_hole1.stl` is only the left half's top thumb row (caps thumb5, thumb1, thumb3).
 3. `keycaps/plate-all_hole1.stl`: all 62 caps, 215 x 155 mm. Fits an Ender 3 or a Bambu A1, **not an A1 mini**
    (180 mm bed); there, print the single caps from `keycaps/left` and `keycaps/right` in batches.
 

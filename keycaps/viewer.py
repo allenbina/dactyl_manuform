@@ -74,5 +74,6 @@ def _page(mk, variants, path):
         scene=dict(aspectmode="data", xaxis_visible=False, yaxis_visible=False, zaxis_visible=False,
                    camera=dict(eye=dict(x=0, y=-1.0, z=1.1))),
         margin=dict(l=0, r=0, t=90, b=0), showlegend=False)
-    fig.write_html(path, include_plotlyjs=True, config=dict(responsive=True), default_height="100vh")
+    fig.write_html(path, include_plotlyjs=True, config=dict(responsive=True), default_height="100vh",
+                   div_id="viewer")   # fixed id, so an unchanged design gives an unchanged file
     print("viewer:", path)
