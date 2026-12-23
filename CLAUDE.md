@@ -22,6 +22,7 @@
 - `VIAL_INSECURE = yes` (always unlocked, user's choice) compiles out VIA's bootloader jump, so `keymap.c` handles it in `raw_hid_receive_kb`
 
 ## Build and flash (on the Windows laptop)
+First-time setup (one `.venv` for the whole repo) and the full process: [BUILD.md](BUILD.md)
 ```bash
 tools/build.sh                              # Docker Desktop must be running; writes both UF2s
 .venv/Scripts/python tools/flash.py left    # or right: whichever half has USB
@@ -37,17 +38,21 @@ tools/build.sh                              # Docker Desktop must be running; wr
 - Keymap-only changes need just the USB-connected (left) half flashed; split/matrix changes need both
 
 ## Keycaps (`keycaps/`, details in its README)
-- Generated 14 mm leaned caps; `keycaps/.venv/Scripts/python make.py` run from `keycaps/` rebuilds `prints/keycaps/`, the STLs in `prints/tests/` and `viewer.html`
+- Generated 14 mm leaned caps; `.venv/Scripts/python keycaps/make.py` rebuilds `prints/keycaps/`, the STLs in `prints/tests/` and `viewer.html`
 - Engraved legends follow the base layer in `keymap.c`, but are typed into `make.py` (`LEFT`, `RIGHT`), so a keymap change does not update them
+- File names carry the stem hole size (`INNER_SLOP` 0.1 = `hole1`)
+- Never heat, move, load or print on the 3D printer without the user's yes right before that exact action
 - Function over looks: do not trade clearance, reach or feel for appearance
 
 ## Open items
-- Only one D cap is printed. Print `prints/tests/stem_fit_1_2_3.stl`, then `prints/tests/plate-test.stl`, and get feedback before the full set
+- Printed so far: one D cap (hole2) and the stem testers. hole1 fits like normal keys, so the caps now use it. Next: print `prints/tests/plate-test_hole1.stl` and get feedback before the full set
 - Offered, not yet approved: a script to pull Vial changes off the keyboard into git and restore them after a flash. Until then a flash wipes Vial edits: snapshot and compare first
 - Thumb keys 4 and 5 are unassigned
 
 ## Repo layout
 ```
+BUILD.md                                # Setup and build steps for everything
+requirements.txt                        # Python packages for .venv
 dactyl_manuform_custom_vial_left.uf2    # Flash to left half
 dactyl_manuform_custom_vial_right.uf2   # Flash to right half
 dactyl_manuform_custom_vial.uf2         # Generic (no handedness — do not use directly)
