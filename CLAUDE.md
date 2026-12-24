@@ -45,7 +45,9 @@ tools/build.sh                              # Docker Desktop must be running; wr
 - Function over looks: do not trade clearance, reach or feel for appearance
 
 ## Open items
-- Printed so far: one D cap (hole2) and the stem testers. hole1 fits like normal keys, so the caps now use it. Next: print `prints/tests/plate-test_hole1.stl` and get feedback before the full set
+- Keycap redesign, not in `make.py` yet: finger key tops at 18 x 17 mm (Choc spacing), height probably 12 mm. The first version is tighter than Choc up/down and felt too aggressive. Reasons and numbers: `keycaps/README.md`, "Next version"
+- Stem hole: hole1 fit in Bambu PLA Basic but is much too tight in SUNLU PLA+ 2.0 (the filament now in use). Get the hole2 result before regenerating the set
+- Far thumb keys are still hard to reach; their caps need a separate design
 - Offered, not yet approved: a script to pull Vial changes off the keyboard into git and restore them after a flash. Until then a flash wipes Vial edits: snapshot and compare first
 - Thumb keys 4 and 5 are unassigned
 
