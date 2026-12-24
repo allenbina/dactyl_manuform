@@ -73,7 +73,7 @@ way, so tall caps spread apart, and the far ones are still hard to reach; they n
 - Outer column leans less so nothing collides; thumbs do not lean
 - Sides stay closed: holes would save little weight and weaken the cap
 - Stem hole: depends on the filament. In Bambu PLA Basic the hole1 tester came off like a normal key, so the files here
-  use hole1. In SUNLU PLA+ 2.0, hole1 caps are much too tight; hole2 is being tested next
+  use hole1. In SUNLU PLA+ 2.0, hole1 caps are much too tight and hole2 fits better, so the next version uses hole2
 - Not modelled: tilting the top surface toward the finger, true Dygma Defy thumb sculpting
 
 ## After the test print

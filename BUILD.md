@@ -44,7 +44,7 @@ File names end in the hole size, set by `INNER_SLOP` in `make.py`:
 | Name | `INNER_SLOP` | Bambu PLA Basic (stem testers) | SUNLU PLA+ 2.0 (caps) |
 |---|---|---|---|
 | `hole1` | 0.1 | Comes off like a normal keycap. **Used for the current files** | Much too tight |
-| `hole2` | 0.2 | Comes off fairly easily | Being tested |
+| `hole2` | 0.2 | Comes off fairly easily | Fits better than `hole1`. **Use this for SUNLU** |
 | `hole3` | 0.3 | Comes off too easily | Not tested |
 
 The right size changed with the filament on the same printer (A1 mini), so repeat the stem test for every new filament. After changing it, the old `prints/tests/plate-test_*.stl` stays
