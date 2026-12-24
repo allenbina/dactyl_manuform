@@ -99,7 +99,7 @@ Started with KMK (Python-based, via Pog), eventually moved to Vial QMK for bette
 
 ## Custom Keycaps
 
-Taller caps that lean toward the middle to shorten the reach. First test prints done. Details: [keycaps/](keycaps/). Print files: [prints/](prints/). Rebuild them yourself: [BUILD.md](BUILD.md).
+Taller caps that lean toward the middle to shorten the reach. First test prints done; the next version moves to Choc spacing (18 x 17 mm). Details: [keycaps/](keycaps/). Print files: [prints/](prints/). Rebuild them yourself: [BUILD.md](BUILD.md).
 
 <p>
 <a href="keycaps/images/front-view.png"><img src="keycaps/images/front-view.png" width="400" alt="keycap render from the typing position"></a>

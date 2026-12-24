@@ -20,7 +20,8 @@ python -m venv .venv
 ```
 - **Input:** `prints/case/cosmotyl-caseleft.stl`. Switch positions are measured from it; `cosmotyl-caseright.stl` is
   only used for the 3D view. Both are exports from [Cosmos](https://ryanis.cool/cosmos/).
-- **Settings:** at the top of `keycaps/make.py` (height, lean, clearance, stem hole).
+- **Settings:** at the top of `keycaps/make.py` (height, lean, clearance, stem hole). A new key spacing (18 x 17 mm) is
+  planned but not in the code yet; the reasons are in [keycaps/README.md](keycaps/README.md#next-version-choc-spacing).
 - **Output:** `prints/keycaps/` (deleted and rebuilt each run, so keep nothing of your own there), the generated
   STLs in `prints/tests/`, and `keycaps/viewer.html` (3D view, committed; `--height` views are git-ignored).
 - **Good run:** it says `STLs written: 62; problems: none` and `none` for finger pairs and for caps touching the case.
@@ -40,13 +41,13 @@ to zoom. It is one file (about 10 MB) and works offline. GitHub only shows its c
 ### Stem hole size
 File names end in the hole size, set by `INNER_SLOP` in `make.py`:
 
-| Name | `INNER_SLOP` | Result on our printer (PLA, A1 mini) |
-|---|---|---|
-| `hole1` | 0.1 | Comes off like a normal keycap. **Used for the caps** |
-| `hole2` | 0.2 | Comes off fairly easily |
-| `hole3` | 0.3 | Comes off too easily |
+| Name | `INNER_SLOP` | Bambu PLA Basic (stem testers) | SUNLU PLA+ 2.0 (caps) |
+|---|---|---|---|
+| `hole1` | 0.1 | Comes off like a normal keycap. **Used for the current files** | Much too tight |
+| `hole2` | 0.2 | Comes off fairly easily | Fits better than `hole1`. **Use this for SUNLU** |
+| `hole3` | 0.3 | Comes off too easily | Not tested |
 
-Printers and filaments differ, so test yours first. After changing it, the old `prints/tests/plate-test_*.stl` stays
+The right size changed with the filament on the same printer (A1 mini), so repeat the stem test for every new filament. After changing it, the old `prints/tests/plate-test_*.stl` stays
 behind under its old name; delete it.
 
 ### Print and test, smallest first
